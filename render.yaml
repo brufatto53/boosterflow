@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: boosterflow-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ASAAS_ENVIRONMENT
+        value: sandbox
+      - key: ASAAS_API_KEY
+        sync: false
+      - key: ASAAS_WEBHOOK_SECRET
+        sync: false
+      - key: LICENSE_SECRET_KEY
+        sync: false
+      - key: DATA_DIR
+        value: ./data

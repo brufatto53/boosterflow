@@ -1,0 +1,25 @@
+# Dependências
+node_modules/
+
+# Compilação e Empacotamento
+dist/
+dist-electron/
+dist-server/
+dist-installer/
+
+# Variáveis de Ambiente e Segredos (NUNCA comitar)
+.env
+server/.env
+server/.env.local
+*.env
+
+# Dados Locais e Logs
+data/
+*.log
+npm-debug.log*
+
+# Cache do Sistema Operacional e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

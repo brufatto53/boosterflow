@@ -1,0 +1,25 @@
+services:
+  boosterflow-server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: boosterflow-licensing-server
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATA_DIR=/app/data
+      - ASAAS_ENVIRONMENT=${ASAAS_ENVIRONMENT:-production}
+      - ASAAS_API_KEY=${ASAAS_API_KEY}
+      - ASAAS_WEBHOOK_SECRET=${ASAAS_WEBHOOK_SECRET}
+      - LICENSE_SECRET_KEY=${LICENSE_SECRET_KEY:-BoosterFlow_Commercial_Salt_2026_x89a}
+    volumes:
+      # Volume persistente para o banco de dados de clientes, pedidos e licenças
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

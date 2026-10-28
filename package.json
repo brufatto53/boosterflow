@@ -1,0 +1,90 @@
+{
+  "name": "boosterflow",
+  "productName": "Booster Flow",
+  "version": "1.0.0",
+  "description": "Booster Flow - Otimizador Avançado, Diagnóstico Profundo e Alta Performance para Windows 10 e 11",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:react": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:react && npm run build:electron && npm run build:server",
+    "dist": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --win --dir",
+    "start": "electron dist-electron/main.js",
+    "start:server": "node dist-server/server/src/index.js",
+    "test:diag": "node dist-electron/test-diag.js",
+    "test:e2e": "node dist-electron/test-e2e.js",
+    "test:suite": "node dist-electron/test-suite.js",
+    "test:server": "node dist-server/server/test-asaas-integration.js"
+  },
+  "keywords": [
+    "boosterflow",
+    "windows",
+    "optimizer",
+    "performance",
+    "gaming",
+    "latency"
+  ],
+  "author": "Booster Flow Team",
+  "license": "Commercial",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "lucide-react": "^1.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.13.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  },
+  "build": {
+    "appId": "com.boosterflow.app",
+    "productName": "Booster Flow",
+    "directories": {
+      "output": "dist-installer",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "requestedExecutionLevel": "requireAdministrator",
+      "legalTrademarks": "Booster Flow™"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Booster Flow",
+      "uninstallDisplayName": "Booster Flow",
+      "artifactName": "BoosterFlow-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "BoosterFlow-Portable.${ext}"
+    }
+  }
+}
