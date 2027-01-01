@@ -1,100 +1,125 @@
-# Booster Flow Pro
+# BoosterFlow
 
-**Software Profissional de Otimização, Diagnóstico Profundo e Alta Performance para Windows 10 e 11.**
+**Windows 10 & 11 System Diagnostics, Reproducible Benchmarking & Verified Optimization Utility**
 
----
-
-## ⚡ Visão Geral do Produto
-O **Booster Flow** é um aplicativo desktop nativo para Windows desenvolvido com rigor técnico, arquitetura modular e potencial comercial. O software se afasta categoricamente de utilitários "snake-oil" (falsos limpadores de memória RAM, promessas fictícias de ganho de FPS ou scripts cegos de registro).
-
-### 🎯 Princípios Fundamentais
-1. **Verificação Atômica no Sistema Operacional:** Nenhuma otimização é marcada como concluída sem reconsultar diretamente o registro, serviço ou plano de energia do Windows para certificar que o novo valor está ativo.
-2. **Medição Real Antes e Depois (Painel Comparativo):** Afere o tempo de resposta da CPU via benchmark computacional reproduzível, pressão de memória RAM, processos ativos e espaço em disco antes e depois de cada intervenção.
-3. **Segurança e Reversibilidade Absoluta:** Cria previamente Pontos de Restauração nativos do Windows (`Checkpoint-Computer`) e armazena Snapshots detalhados de cada chave modificada para rollback em 1 clique.
-4. **Licenciamento Comercial & Reversão Automática:** Período de teste de 7 dias com hardware fingerprint SHA-256 (`BFLOW-XXXX-XXXX-XXXX-XXXX`). Se o teste expirar sem ativação comercial, o motor reverte automaticamente todas as otimizações aplicadas para o estado de fábrica do Windows.
-5. **Preservação da Integridade do SO:** Recursos essenciais de segurança (Windows Defender, Isolamento do Núcleo / Integridade da Memória, Secure Boot) nunca são comprometidos.
+<p>
+  <img src="https://img.shields.io/badge/Electron-34-0F172A?style=flat-square&logo=electron&logoColor=38BDF8" alt="Electron" />
+  <img src="https://img.shields.io/badge/React-18-0F172A?style=flat-square&logo=react&logoColor=38BDF8" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-0F172A?style=flat-square&logo=typescript&logoColor=38BDF8" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-6-0F172A?style=flat-square&logo=vite&logoColor=38BDF8" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Express-5-0F172A?style=flat-square&logo=express&logoColor=38BDF8" alt="Express" />
+</p>
 
 ---
 
-## 🏗️ Arquitetura Modular
+## Overview
 
-```
-win-optimizer/
+**BoosterFlow** is a native Windows desktop application built with modular architecture for deep hardware/OS diagnostics, reproducible before-and-after benchmarking, and verifiable system optimizations. Every applied change is re-queried against the Windows Registry, services, or power plans before being marked complete, and all interventions are backed by native restore points and local snapshots for one-click rollback.
+
+---
+
+## Core Engineering Principles
+
+1. **Atomic OS-Level Verification**: No optimization is marked as applied without re-reading the target Windows Registry key, service state, or power plan to confirm it is active.
+2. **Reproducible Before/After Benchmarking**: Measures CPU execution latency, RAM pressure, active process load, and disk space before and after changes.
+3. **Safety & Full Reversibility**: Creates native Windows Restore Points (`Checkpoint-Computer`) and saves detailed per-key snapshots in `%APPDATA%\BoosterFlow\snapshots\` for deterministic individual or full rollback.
+4. **OS Security Preservation**: Core Windows security features (Windows Defender, Core Isolation / Memory Integrity, Secure Boot) are never disabled or weakened.
+5. **Licensing & Trial Lifecycle**: Includes SHA-256 hardware fingerprinting (`BFLOW-XXXX-XXXX-XXXX-XXXX`), AES-256 encrypted trial state, and HMAC-SHA256 license key validation.
+
+---
+
+## Key Modules
+
+- **Deep Diagnostics (`diagnosis/`)**: Hardware inventory (CPU, RAM, GPU, NVMe/SSD, Motherboard, BIOS/UEFI), startup/process analysis, security posture checks, gaming configuration inspection (HAGS, Game Mode, GameDVR), and a transparent Health Score (0–100).
+- **Benchmark Engine (`benchmark/`)**: Multi-threaded CPU computation test, timer resolution check, and comparative before/after metrics.
+- **Verified Optimizer (`optimization/`)**: Modular tuners for power plans, telemetry services (`DiagTrack`), multimedia/gaming responsiveness, TCP network settings, selective storage cleanup, working-set memory analysis, and startup management.
+- **Restoration & Audit (`restoration/`, `logging/`)**: Snapshot manager, Windows Restore Points, rollback engine, and structured audit logs in `%APPDATA%\BoosterFlow\logs\`.
+- **Real-Time Telemetry (`monitoring/`)**: Live CPU, RAM, and top-process monitoring inside a Fluent Dark desktop UI.
+
+---
+
+## Screenshots & Demo
+
+> Add application screenshots to `docs/screenshots/` and reference them below to showcase the interface:
+> - `docs/screenshots/dashboard.png` — Main Dashboard & Health Score Gauge
+> - `docs/screenshots/diagnosis.png` — Deep Hardware & OS Diagnostics
+> - `docs/screenshots/benchmark.png` — Before & After Benchmark Comparison
+
+---
+
+## Architecture
+
+```text
+boosterflow/
 ├── electron/
-│   ├── main.ts                         # Processo principal Electron e ciclo de vida
-│   ├── preload.ts                      # ContextBridge seguro e tipado
-│   ├── core/
-│   │   ├── system-executor.ts          # Executor seguro PowerShell com UTF-8 e Base64
-│   │   └── types.ts                    # Modelos de domínio (DiagnosisReport, BenchmarkMetrics, etc.)
+│   ├── main.ts                 # Electron main process & lifecycle
+│   ├── preload.ts              # Typed ContextBridge IPC layer
+│   ├── core/                   # Safe PowerShell executor (UTF-8/Base64) & domain types
 │   └── modules/
-│       ├── diagnosis/                  # Módulo de Diagnóstico Profundo
-│       │   ├── hardware-scanner.ts     # Inspeção física de CPU, RAM, GPU, NVMe/SSD, Placa-Mãe, BIOS/UEFI
-│       │   ├── performance-scanner.ts  # Aplicativos de boot, processos pesados, serviços de telemetria
-│       │   ├── security-scanner.ts     # Validação de Defender, Core Isolation e Secure Boot
-│       │   ├── gaming-scanner.ts       # HAGS, Game Mode, GameDVR, SystemResponsiveness, Throttling
-│       │   └── diagnosis-engine.ts     # Cálculo transparente do Health Score (0 a 100)
-│       ├── benchmark/                  # Módulo de Benchmark Reproduzível
-│       │   └── benchmark-engine.ts     # Teste multi-thread, timer resolution e comparação antes/depois
-│       ├── optimization/               # Motor Inteligente de Otimização Verificada
-│       │   ├── optimizer-engine.ts     # Aplicação atômica, verificação no SO e geração de relatório
-│       │   └── categories/
-│       │       ├── power-tuner.ts      # Planos de energia (Desempenho Máximo / Alto Desempenho)
-│       │       ├── service-tuner.ts    # Desativação segura de telemetria DiagTrack
-│       │       ├── gaming-tuner.ts     # SystemResponsiveness = 0 e prioridades multimídia
-│       │       ├── network-tuner.ts    # TCP Window Auto-Tuning e desativação de NetworkThrottling
-│       │       ├── storage-cleaner.ts  # Limpeza seletiva com prévia de espaço
-│       │       ├── memory-tuner.ts     # Análise de pressão e liberação via Win32 EmptyWorkingSet
-│       │       └── startup-tuner.ts    # Gerenciador de inicialização do Windows
-│       ├── restoration/                # Módulo de Restauração e Snapshots
-│       │   ├── snapshot-manager.ts     # Snapshots locais em %APPDATA%\BoosterFlow\snapshots\
-│       │   ├── restore-point.ts        # Pontos de Restauração nativos do Windows
-│       │   └── rollback-engine.ts      # Rollback determinístico individual ou completo
-│       ├── licensing/                  # Módulo Comercial e Licenciamento
-│       │   ├── hardware-fingerprint.ts # Fingerprint SHA-256 (BFLOW-XXXX-XXXX-XXXX-XXXX)
-│       │   ├── trial-manager.ts        # Teste de 7 dias com criptografia AES-256 e anti-tamper
-│       │   └── key-validator.ts        # Validação criptográfica de chaves HMAC-SHA256
-│       ├── monitoring/                 # Telemetria em Tempo Real (CPU, RAM, Top Processos)
-│       ├── updates/                    # Verificação de Versão e Integridade
-│       └── logging/                    # Auditoria em %APPDATA%\BoosterFlow\logs\
-└── src/                                # Interface Desktop Moderna Fluent Dark (React 18 + Tailwind)
-    ├── components/                     # Header, Sidebar, HealthGauge SVG
-    └── views/                          # Dashboard, Diagnosis, Optimizer, Benchmark, Startup, Storage, Monitor, Restoration, Settings
+│       ├── diagnosis/          # Hardware, performance, security, gaming scanners & engine
+│       ├── benchmark/          # Reproducible CPU & latency benchmark engine
+│       ├── optimization/       # Atomic optimizer engine & category tuners
+│       ├── restoration/        # Snapshots, Windows Restore Points & rollback engine
+│       ├── licensing/          # Hardware fingerprint, trial manager & key validator
+│       ├── monitoring/         # Real-time CPU, RAM & process telemetry
+│       ├── updates/            # Version & integrity verification
+│       └── logging/            # Local audit logging
+├── server/                     # Express backend service
+├── src/                        # Fluent Dark UI (React 18 + Tailwind CSS)
+│   ├── components/             # Header, Sidebar, HealthGauge SVG
+│   └── views/                  # Dashboard, Diagnosis, Optimizer, Benchmark, Monitor, Restoration, Settings
+└── package.json
 ```
 
 ---
 
-## 🚀 Como Instalar e Executar
+## Installation & Execution
 
-### 1. Instalador Oficial para Windows
-Execute o instalador gerado:
-```
-dist-installer\BoosterFlow-Setup.exe
-```
-O instalador NSIS:
-- Instala o Booster Flow no diretório padrão do Windows (`Program Files` ou `AppData`).
-- Cria atalhos no **Menu Iniciar** e na **Área de Trabalho**.
-- Cria o desinstalador oficial no Painel de Controle do Windows.
-- Solicita privilégios administrativos para executar operações nativas de diagnóstico e pontos de restauração.
+### Prerequisites
+- **Windows 10 or Windows 11 (64-bit)**
+- **Node.js** 20+
+- **Administrator privileges** (required for OS diagnostics, registry verification, and Windows Restore Points)
 
-### 2. Executável Portátil / Unpacked (Sem Instalação)
-Você também pode executar diretamente o aplicativo portátil:
+### 1. Clone and Install Dependencies
+```bash
+git clone https://github.com/brufatto53/boosterflow.git
+cd boosterflow
+npm install
 ```
-dist-installer\win-unpacked\BoosterFlow.exe
+
+### 2. Development Mode
+Run the Vite frontend and build the Electron/server bundles:
+```bash
+npm run dev
 ```
-ou:
+To compile all targets (React, Electron, and Express server) and launch the desktop app:
+```bash
+npm run build
+npm start
 ```
-dist-installer\BoosterFlow-Portable.exe
+
+### 3. Build Windows Installer & Portable Executable
+```bash
+npm run dist
+```
+Generated artifacts in `dist-installer/`:
+- `BoosterFlow-Setup.exe` — NSIS Windows Installer (Start Menu, Desktop shortcut, Uninstaller)
+- `BoosterFlow-Portable.exe` — Portable standalone executable
+
+---
+
+## Testing
+
+After running `npm run build`, execute the verification scripts:
+```bash
+npm run test:diag
+npm run test:e2e
+npm run test:suite
 ```
 
 ---
 
-## 🧪 Testes e Auditoria Executados
+## Author
 
-O Booster Flow foi auditado e testado no sistema operacional real com as seguintes comprovações:
-- **Hardware Detectado com Precisão:** Processador AMD Ryzen 7 5700X (8C/16T), 32 GB RAM DDR4, GPU NVIDIA GeForce RTX 5060 (4GB), SSD NVMe KINGSTON SNV3S1000G (789 GB livres).
-- **Benchmark Antes vs. Depois:**
-  - Tempo de Cálculo da CPU: redução mensurada no tempo de execução do teste matemático reproduzível.
-  - Memória RAM: liberação de working sets inativos e medição de commit charge.
-  - Latência: desativação comprovada de limitação de pacotes de rede e reserva de CPU para segundo plano.
-- **Auditoria de Verificação:** 100% das alterações foram reconsultadas e comprovadas no Registro e nos Serviços do Windows antes de serem declaradas concluídas.
-- **Reversão e Licenciamento:** Teste de rollback e persistência em `%APPDATA%\BoosterFlow` executados com sucesso.
+Developed by **[Yuri Vargas](https://github.com/brufatto53)**.
